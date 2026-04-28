@@ -1,0 +1,139 @@
+@import '@solana/wallet-adapter-react-ui/styles.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── THEME (dark only) ─────────────────────────────────────── */
+:root {
+  --tc-bg:         9 9 11;
+  --tc-surface:    15 15 20;
+  --tc-card:       20 20 27;
+  --tc-border:     32 32 44;
+  --tc-accent:     255 239 70;
+  --tc-accent-dim: 230 214 0;
+  --tc-cyan:       6 182 212;
+  --tc-green:      16 185 129;
+  --tc-yellow:     245 158 11;
+  --tc-red:        239 68 68;
+  --tc-orange:     249 115 22;
+  --tc-muted:      107 114 128;
+  --tc-text:       229 231 235;
+  --tc-text-dim:   156 163 175;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  background-color: rgb(var(--tc-bg));
+  color: rgb(var(--tc-text));
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgb(var(--tc-surface)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--tc-border)); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--tc-muted)); }
+
+/* ─── WALLET ADAPTER ──────────────────────────────────────── */
+/* Always bright #ffef46 — dark text ensures contrast on both light/dark bg */
+.wallet-adapter-button {
+  background: #ffef46 !important;
+  color: #09090b !important;
+  border-radius: 10px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 700 !important;
+  height: 38px !important;
+  padding: 0 18px !important;
+  font-size: 13px !important;
+  transition: all 0.2s ease !important;
+  box-shadow: none !important;
+}
+.wallet-adapter-button:hover {
+  background: #e6d600 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 18px rgba(255,239,70,0.35) !important;
+}
+.wallet-adapter-button-trigger {
+  background: #ffef46 !important;
+  color: #09090b !important;
+}
+.wallet-adapter-button svg { color: #09090b !important; fill: #09090b !important; }
+.wallet-adapter-modal-wrapper {
+  background: rgb(var(--tc-card)) !important;
+  border: 1px solid rgb(var(--tc-border)) !important;
+}
+.wallet-adapter-modal-title { color: rgb(var(--tc-text)) !important; }
+.wallet-adapter-modal-list li {
+  background: rgb(var(--tc-surface)) !important;
+  border: 1px solid rgb(var(--tc-border)) !important;
+  border-radius: 10px !important;
+  margin-bottom: 8px !important;
+}
+.wallet-adapter-modal-list li:hover {
+  border-color: rgb(var(--tc-accent)) !important;
+}
+.wallet-adapter-modal-list li .wallet-adapter-button {
+  height: auto !important;
+  padding: 12px 16px !important;
+}
+.wallet-adapter-dropdown { z-index: 50; }
+.wallet-adapter-modal-wrapper { z-index: 50; }
+
+/* ─── UTILITIES ───────────────────────────────────────────── */
+@layer utilities {
+  .glow-accent { box-shadow: 0 0 22px rgba(255,239,70,0.28); }
+  .glow-green  { box-shadow: 0 0 20px rgba(16,185,129,0.30); }
+  .glow-red    { box-shadow: 0 0 20px rgba(239,68,68,0.30); }
+  .glow-yellow { box-shadow: 0 0 20px rgba(245,158,11,0.30); }
+
+  .text-gradient-accent {
+    background: linear-gradient(135deg, #ffef46, #ffe000);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-green {
+    background: linear-gradient(135deg, #10B981, #06B6D4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .bg-card-hover {
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .bg-card-hover:hover {
+    background-color: rgb(var(--tc-surface));
+    border-color: rgb(var(--tc-muted) / 0.4);
+    transform: translateY(-2px);
+  }
+}
+
+/* ─── SCORE RING ──────────────────────────────────────────── */
+@keyframes score-ring { from { stroke-dashoffset: 377; } }
+.score-ring-anim { animation: score-ring 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+
+/* ─── SHIMMER LOADING ─────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--tc-card)) 25%,
+    rgb(var(--tc-border)) 50%,
+    rgb(var(--tc-card)) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ─── PULSE / LIVE DOT ────────────────────────────────────── */
+@keyframes alert-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+.alert-pulse { animation: alert-pulse 2s ease-in-out infinite; }
+
+@keyframes live-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+.live-dot { animation: live-blink 1.5s ease-in-out infinite; }
